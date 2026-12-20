@@ -38,7 +38,7 @@ Tested on Windows with Nuclear Option 0.35 and BepInEx 5.4.23.6. This plugin wor
 
 **Updating?** Replace the existing `HangarQueue.dll` wherever you installed it. Keep only one copy under `plugins`, including subfolders.
 
-Start the game and open the aircraft selection screen. Check `BepInEx\LogOutput.log` for `Loading [Hangar Queue 1.0.0]` to confirm that the plugin loaded.
+**Restart required.** BepInEx loads this plugin when the game starts. If you copied the DLL while Nuclear Option was running, fully exit the game and launch it again. Check `BepInEx\LogOutput.log` for `Loading [Hangar Queue 1.0.0]` to confirm that the plugin loaded.
 
 ### Uninstall
 
