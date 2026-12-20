@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $plugin = 'HangarQueue'
-$version = '1.0.0'
+$version = '1.1.0'
 $game = (Resolve-Path -LiteralPath $GamePath).Path
 $managed = Join-Path $game 'NuclearOption_Data\Managed'
 $core = Join-Path $game 'BepInEx\core'
@@ -23,7 +23,7 @@ $entryName = "BepInEx/plugins/$plugin/$plugin.dll"
 $assemblies = @(
     'mscorlib', 'System', 'System.Core', 'netstandard', 'Assembly-CSharp',
     'Mirage', 'UnityEngine', 'UnityEngine.CoreModule', 'UnityEngine.UI',
-    'UnityEngine.UIModule', 'UnityEngine.UIElementsModule', 'UnityEngine.TextRenderingModule', 'UnityEngine.InputLegacyModule'
+    'UnityEngine.UIModule', 'UnityEngine.UIElementsModule', 'UnityEngine.TextRenderingModule', 'UnityEngine.InputLegacyModule','Unity.TextMeshPro'
 )
 $refs = @($assemblies | ForEach-Object { Join-Path $managed "$_.dll" })
 $refs += @( (Join-Path $core 'BepInEx.dll'), (Join-Path $core '0Harmony.dll') )

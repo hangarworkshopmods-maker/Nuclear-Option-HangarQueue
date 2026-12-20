@@ -1,12 +1,24 @@
 # Hangar Queue
 
-**Nuclear Option · Version 1.0.0 · BepInEx 5**
+**Nuclear Option · Version 1.1.0 · BepInEx 5**
 
 When every suitable hangar is occupied, choose **Join waitlist** under **OK**. You can leave the loadout screen open. As soon as the game reports a suitable opening at your selected base, the plugin tries to spawn with the aircraft, weapons, livery and fuel level you chose.
 
-[**Download HangarQueue.dll**](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/HangarQueue.dll) · [ZIP with folders and README](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/Nuclear-Option-HangarQueue-1.0.0.zip) · [All releases](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases)
+[**Download HangarQueue.dll**](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/latest/download/HangarQueue.dll) · [Latest published release and ZIP](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/latest) · [All releases](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases)
 
-## How to use it
+## Requisition & Auto Spawn
+
+When the game allows a reserve request, select your aircraft and loadout and click
+"Requisition & Auto Spawn". Keep the selection open. Hangar Queue submits one
+normal request, waits for the server to assign the aircraft, then tries to spawn
+when your selected base has a suitable hangar. Cancelling stops automatic spawn.
+It does not withdraw a request already sent to the server.
+
+This works with normal faction reserves. Aircraft Requisition Plus is optional
+on the host for adding missing modded aircraft reserves. Each player who wants
+the button needs Hangar Queue locally.
+
+## Join waitlist
 
 1. Choose a base, an aircraft and a loadout. Press **Fly** as usual.
 2. If the game reports that all suitable hangars are in use, press **Join waitlist**. **OK** still dismisses the message without joining.
@@ -33,12 +45,12 @@ Tested on Windows with Nuclear Option 0.35 and BepInEx 5.4.23.6. This plugin wor
 
 | Download | Where to put it |
 | --- | --- |
-| [**Download HangarQueue.dll**](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/HangarQueue.dll) | Drop the file directly into `BepInEx\plugins`. |
-| [ZIP with folders and README](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/Nuclear-Option-HangarQueue-1.0.0.zip) | Extract the included `BepInEx` folder next to `NuclearOption.exe` and merge the folders. |
+| [**Download HangarQueue.dll**](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/latest/download/HangarQueue.dll) | Drop the file directly into `BepInEx\plugins`. |
+| [Latest published release and ZIP](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/latest) | Extract the included `BepInEx` folder next to `NuclearOption.exe` and merge the folders. |
 
 **Updating?** Replace the existing `HangarQueue.dll` wherever you installed it. Keep only one copy under `plugins`, including subfolders.
 
-**Restart required.** BepInEx loads this plugin when the game starts. If you copied the DLL while Nuclear Option was running, fully exit the game and launch it again. Check `BepInEx\LogOutput.log` for `Loading [Hangar Queue 1.0.0]` to confirm that the plugin loaded.
+**Restart required.** BepInEx loads this plugin when the game starts. If you copied the DLL while Nuclear Option was running, fully exit the game and launch it again. Check `BepInEx\LogOutput.log` for `Loading [Hangar Queue 1.1.0]` to confirm that the plugin loaded.
 
 ### Uninstall
 
@@ -50,20 +62,20 @@ The new button appears in the **all hangars in use** dialog. A normal spawn with
 
 A wait can end if the base changes hands or the game disables **Fly**. Confirm that you still have access to the aircraft and that your loadout is available and affordable.
 
-The offline test simulated six occupied hangars with an F15-EX. It checked the two dialog buttons, cancellation, switching aircraft and a single automatic spawn with the same base, aircraft, weapons and 68% fuel. Live multiplayer has not been tested.
+The offline test simulated six occupied hangars with an F15-EX. It checked the two dialog buttons, cancellation, switching aircraft and a single automatic spawn with the same base, aircraft, weapons and 68% fuel. A separate local UDP test used two game processes with Hangar Queue on the client and Aircraft Requisition Plus on the host. It simulated occupied hangars and checked the networked spawn after a reserve refill and hangar release. A second test with mission-defined stock and no Aircraft Requisition Plus checked cancellation and the original waitlist. Steam matchmaking was not tested.
 
 ## Build from source
 
 Use a Windows PC with PowerShell 7, the 64-bit .NET Framework C# compiler, a local Nuclear Option installation and BepInEx 5. The script references the installed game and BepInEx assemblies directly. It packages only the plugin DLL and the player instructions.
 
-1. Download the source at tag `v1.0.0` or clone this repository. Open PowerShell 7 in the folder containing `build.ps1`.
+1. Clone this repository. Open PowerShell 7 in the folder containing `build.ps1`.
 2. Run the following command, replacing the example path with the folder containing your `NuclearOption.exe`.
 
 ```powershell
 .\build.ps1 -GamePath 'C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option'
 ```
 
-3. Find the compiled DLL at `build\HangarQueue.dll` and the installable ZIP at `build\Nuclear-Option-HangarQueue-1.0.0.zip`. The script checks the ZIP contents and compares the packaged DLL with the compiled one. To install your build, follow the installation steps above.
+3. Find the compiled DLL at `build\HangarQueue.dll` and the installable ZIP at `build\Nuclear-Option-HangarQueue-1.1.0.zip`. The script checks the ZIP contents and compares the packaged DLL with the compiled one. To install your build, follow the installation steps above.
 
 The source is in [src/HangarQueue.cs](src/HangarQueue.cs). The [build script](build.ps1) reads the [player instructions](package/README.txt) from this repository. A missing assembly error usually means the game path or BepInEx installation needs checking.
 

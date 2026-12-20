@@ -1,4 +1,4 @@
-Hangar Queue 1.0.0 for Nuclear Option
+Hangar Queue 1.1.0 for Nuclear Option
 =====================================
 
 Requires BepInEx 5. Tested offline on Nuclear Option 0.35.
@@ -14,6 +14,16 @@ Installation
 
 Using the waitlist
 ------------------
+When the game allows a reserve request, select your aircraft and loadout and click
+"Requisition & Auto Spawn". Keep the selection open. Hangar Queue submits one
+normal request, waits for the server to assign the aircraft, then tries to spawn
+when your selected base has a suitable hangar. Cancelling stops automatic spawn.
+It does not withdraw a request already sent to the server.
+
+This works with normal faction reserves. Aircraft Requisition Plus is optional
+on the host for adding missing modded aircraft reserves. Each player who wants
+the button needs Hangar Queue locally.
+
 Select your aircraft and loadout, then press Fly as usual. If all suitable
 hangars are busy, choose "Join waitlist" below OK. Leave the menu open.
 When a compatible hangar becomes available at the selected base, the mod
