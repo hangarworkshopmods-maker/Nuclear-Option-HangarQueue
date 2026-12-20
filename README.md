@@ -4,7 +4,7 @@
 
 When every suitable hangar is occupied, choose **Join waitlist** under **OK**. You can leave the loadout screen open. As soon as the game reports a suitable opening at your selected base, the plugin tries to spawn with the aircraft, weapons, livery and fuel level you chose.
 
-[**Download Nuclear-Option-HangarQueue-1.0.0.zip**](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/Nuclear-Option-HangarQueue-1.0.0.zip) · [All releases](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases)
+[**Download HangarQueue.dll**](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/HangarQueue.dll) · [ZIP with folders and README](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/Nuclear-Option-HangarQueue-1.0.0.zip) · [All releases](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases)
 
 ## How to use it
 
@@ -25,28 +25,24 @@ Once the request has been submitted, it cannot be cancelled from the waitlist.
 
 ## Installation
 
-Tested on Windows with Nuclear Option 0.35 and BepInEx 5.4.23.6. This is a standalone client plugin. It works without other aircraft or camera mods.
+Tested on Windows with Nuclear Option 0.35 and BepInEx 5.4.23.6. This plugin works on its own.
 
-1. Close Nuclear Option. Open the game folder containing `NuclearOption.exe`. In Steam, right-click the game and choose **Manage → Browse local files**.
-2. If you already have BepInEx 5 running, skip this step. Otherwise install the Windows x64 build of [BepInEx 5](https://github.com/BepInEx/BepInEx/releases) in the game folder. Launch the game once, then close it.
-3. Download **`Nuclear-Option-HangarQueue-1.0.0.zip`** from the release assets. GitHub's automatic **Source code** archives contain the development files.
-4. Extract the mod ZIP into the game folder and merge the `BepInEx` directories. If you are updating, replace the previous copy of this plugin. Keep only one copy of the DLL anywhere under `plugins`.
-5. Check the folder layout below. Start the game and open the aircraft selection screen.
+1. Close Nuclear Option. In Steam, right-click the game and choose **Manage → Browse local files** to open the folder containing `NuclearOption.exe`.
+2. If you already have BepInEx 5, skip this step. Otherwise install the Windows x64 build of [BepInEx 5](https://github.com/BepInEx/BepInEx/releases) in the game folder, launch the game once and close it.
+3. Choose **one** download below.
 
-```text
-Nuclear Option/
-├── NuclearOption.exe
-└── BepInEx/
-    └── plugins/
-        └── HangarQueue/
-            └── HangarQueue.dll
-```
+| Download | Where to put it |
+| --- | --- |
+| [**Download HangarQueue.dll**](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/HangarQueue.dll) | Drop the file directly into `BepInEx\plugins`. |
+| [ZIP with folders and README](https://github.com/hangarworkshopmods-maker/Nuclear-Option-HangarQueue/releases/download/v1.0.0/Nuclear-Option-HangarQueue-1.0.0.zip) | Extract the included `BepInEx` folder next to `NuclearOption.exe` and merge the folders. |
 
-If you prefer to install manually, copy the extracted `HangarQueue` folder into your existing `BepInEx\plugins` directory. Avoid a second nested `BepInEx` directory. Check `BepInEx\LogOutput.log` after launch for the entry `Loading [Hangar Queue 1.0.0]`.
+**Updating?** Replace the existing `HangarQueue.dll` wherever you installed it. Keep only one copy under `plugins`, including subfolders.
+
+Start the game and open the aircraft selection screen. Check `BepInEx\LogOutput.log` for `Loading [Hangar Queue 1.0.0]` to confirm that the plugin loaded.
 
 ### Uninstall
 
-Close the game and remove only `BepInEx\plugins\HangarQueue`. The plugin makes no changes to the game files.
+Close the game and remove `HangarQueue.dll` from `BepInEx\plugins` or its `HangarQueue` subfolder.
 
 ## Quick check
 
